@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120">
+  <!-- Occlusion mask path (no white bottom stroke so waves flow seamlessly under the shark!) -->
+  <path
+    d="M 14 114
+       C 42 104, 66 86, 82 54
+       C 84 30, 94 12, 110 12
+       C 116 28, 124 42, 130 52
+       C 158 52, 188 60, 208 76
+       L 178 86
+       L 196 108
+       L 14 114 Z"
+    fill="#000000"
+    stroke="none"
+  />
+  <!-- Visible white outline ONLY on fin, snout, jaw, teeth & brow slit -->
+  <path
+    d="M 18 106
+       C 44 98, 66 84, 82 54
+       C 84 30, 94 12, 110 12
+       C 116 28, 124 42, 130 52
+       C 158 52, 188 60, 208 76
+       L 176 86
+       L 194 104"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="10.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 152 64 L 170 68 M 174 86 L 166 77 L 158 88 L 150 79 L 143 92"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

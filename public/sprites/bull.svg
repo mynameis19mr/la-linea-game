@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
+  <path
+    d="M 28 138
+       L 42 138
+       L 54 106
+       C 78 110, 106 106, 126 102
+       L 152 136
+       L 168 136
+       L 148 96
+       C 162 96, 174 96, 182 90
+       L 170 84
+       L 188 78
+       C 192 68, 184 56, 174 52
+       C 194 44, 208 22, 196 10
+       C 198 24, 184 36, 162 40
+       C 164 24, 156 10, 142 12
+       C 150 22, 148 34, 138 40
+       C 122 24, 98 24, 76 42
+       C 56 54, 42 58, 34 62
+       C 20 56, 16 40, 26 28
+       C 12 36, 14 60, 32 68
+       C 30 84, 34 100, 40 112
+       L 28 138 Z"
+    fill="#000000"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 152 54 L 166 60"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+</svg>

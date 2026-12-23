@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220">
+  <path
+    d="M 56 204
+       L 74 204
+       L 84 152
+       C 80 132, 82 114, 82 96
+       L 54 96
+       L 40 82
+       C 36 74, 46 68, 52 76
+       L 62 84
+       L 82 82
+       C 82 74, 80 68, 78 64
+       L 62 58
+       L 76 50
+       C 60 50, 56 40, 72 36
+       C 74 22, 88 16, 104 20
+       C 118 24, 122 42, 116 58
+       C 114 70, 110 80, 112 96
+       C 118 118, 116 138, 110 154
+       L 120 204
+       L 136 204"
+    fill="#000000"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 96 18 C 102 4, 118 6, 116 18 C 110 18, 102 18, 96 18 Z M 78 34 L 88 31"
+    fill="#000000"
+    stroke="#FFFFFF"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

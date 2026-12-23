@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b5d3b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  color: #ffffff;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Minimalist La Linea HUD */
+#hud {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+  direction: ltr;
+}
+
+.hud-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hud-pill {
+  padding: 6px 14px;
+  border: 2.5px solid #ffffff;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.hud-mode {
+  direction: rtl;
+  font-size: 14px;
+}
+
+.hud-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.hud-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.hud-text-btn {
+  width: auto;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* Mode / Stage Menu Overlay */
+#menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+
+#menu-overlay.hidden {
+  display: none;
+}
+
+.menu-card {
+  width: min(92vw, 420px);
+  border: 3px solid #ffffff;
+  border-radius: 22px;
+  background: rgba(11, 93, 59, 0.94);
+  padding: 20px;
+  text-align: center;
+}
+
+.menu-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.menu-sub {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+
+.menu-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.menu-item,
+.menu-close,
+#banner-next-btn {
+  border: 2.5px solid #ffffff;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.menu-item:active,
+.menu-close:active,
+#banner-next-btn:active {
+  transform: scale(0.96);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.menu-close {
+  width: 100%;
+  opacity: 0.85;
+}
+
+#banner-next-btn {
+  margin-top: 12px;
+  pointer-events: auto;
+}
+
+#banner-next-btn.hidden {
+  display: none;
+}
+
+/* Upper Compact Banner (keeps Mrs. Line, Flag, and Crash wrecks 100% visible below!) */
+#banner {
+  position: fixed;
+  top: max(62px, 14%);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 15;
+  background: rgba(0, 0, 0, 0.42);
+  border: 3px solid #ffffff;
+  border-radius: 18px;
+  padding: 12px 26px;
+  backdrop-filter: blur(4px);
+}
+
+#banner.hidden {
+  display: none;
+}
+
+#banner-title {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+#banner-sub {
+  font-size: 14px;
+  opacity: 0.94;
+}
+
+/* Touch Controls */
+#controls {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 10;
+  direction: ltr;
+}
+
+.ctrl-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ctrl-btn {
+  pointer-events: auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  background: rgba(0, 0, 0, 0.14);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.ctrl-btn.ctrl-gas {
+  width: 74px;
+  height: 74px;
+  font-size: 17px;
+}
+
+.ctrl-btn.ctrl-brake {
+  width: 58px;
+  height: 58px;
+  font-size: 14px;
+}
+
+.ctrl-btn.ctrl-morph {
+  width: 66px;
+  height: 66px;
+  font-size: 14px;
+  border-style: dashed;
+  direction: rtl;
+}
+
+.ctrl-btn.active,
+.ctrl-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.32);
+}
+
+#hint {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  opacity: 0.65;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  #hint {
+    display: none;
+  }
+}

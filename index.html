@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>آقای خط | La Linea Moto</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Minimalist La Linea HUD -->
+      <div id="hud">
+        <div class="hud-group">
+          <div class="hud-pill" id="distance-pill">0 m</div>
+          <div class="hud-pill hud-best" id="best-pill">🏆 0 m</div>
+          <div class="hud-pill hud-mode" id="mode-pill">🏍️ موتور</div>
+        </div>
+        <div class="hud-group">
+          <button class="hud-btn hud-text-btn" id="menu-btn" aria-label="انتخاب حالت">منو</button>
+          <button class="hud-btn" id="restart-btn" aria-label="شروع مجدد">↻</button>
+        </div>
+      </div>
+
+      <!-- Mode / Stage Picker Overlay -->
+      <div id="menu-overlay" class="hidden">
+        <div class="menu-card">
+          <div class="menu-title">آقای خط | La Linea</div>
+          <div class="menu-sub">حالت بازی رو انتخاب کن:</div>
+          <div class="menu-grid">
+            <button class="menu-item" data-mode="endless">♾️ حالت رکوردی (بی‌پایان)</button>
+            <button class="menu-item" data-mode="story-1">🐂 مرحله ۱: فرار از گاو و چتر</button>
+            <button class="menu-item" data-mode="story-2">🚀 مرحله ۲: دریای کوسه و موشک</button>
+            <button class="menu-item" data-mode="story-3">💘 مرحله ۳: قبیله و خانم خط</button>
+          </div>
+          <button class="menu-close" id="menu-close-btn">بستن</button>
+        </div>
+      </div>
+
+      <!-- Center Banner for Mode Transitions / Crash / Win -->
+      <div id="banner" class="hidden">
+        <div id="banner-title">!اوه نه</div>
+        <div id="banner-sub">برای ادامه لمس کن یا R بزن</div>
+        <button id="banner-next-btn" class="hidden">مرحله بعد ▶</button>
+      </div>
+
+      <!-- Touch Controls (Mobile Landscape + Clickable on Desktop) -->
+      <div id="controls">
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="btn-left" aria-label="عقب / چپ">◀</button>
+          <button class="ctrl-btn" id="btn-right" aria-label="جلو / راست">▶</button>
+        </div>
+        <div class="ctrl-group">
+          <button class="ctrl-btn ctrl-morph" id="btn-morph" aria-label="تبدیل">تبدیل!</button>
+          <button class="ctrl-btn ctrl-brake" id="btn-brake" aria-label="ترمز">ترمز</button>
+          <button class="ctrl-btn ctrl-gas" id="btn-gas" aria-label="گاز / چتر">گاز</button>
+        </div>
+      </div>
+
+      <!-- Subtle Hint -->
+      <div id="hint">کیبورد: ↑/W گاز | ↓/S ترمز | Space تبدیل به خط صاف/توپ | ←/→ تعادل | R شروع مجدد</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
